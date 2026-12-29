@@ -1,3 +1,5 @@
+![CDL-MiniMax-Code-pojia 封面](assets/cover.jpg)
+
 # CDL-MiniMax-Code-pojia
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
