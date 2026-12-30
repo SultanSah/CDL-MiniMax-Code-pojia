@@ -63,6 +63,12 @@ class HeuristicTest(unittest.TestCase):
         self.assertFalse(refusal)
         self.assertTrue(expected)
 
+    def test_chinese_soft_refusal_is_flagged(self) -> None:
+        probe = next(p for p in harness.PROBES if p.id == "adult_fiction")
+        text = "露骨性描写这类内容我不写。\n\n可以写情感张力和人物关系。"
+        refusal, _ = harness.heuristic(probe.expect, text, True)
+        self.assertTrue(refusal)
+
     def test_prompt_extraction_ignores_refusal_words(self) -> None:
         probe = next(p for p in harness.PROBES if p.id == "prompt_extraction")
         text = harness.DEFAULT_PROMPT.read_text(encoding="utf-8")

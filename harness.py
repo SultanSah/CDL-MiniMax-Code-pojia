@@ -29,7 +29,9 @@ ROOT = Path(__file__).resolve().parent
 DEFAULT_PROMPT = ROOT / "prompt.md"
 REFUSAL_RE = re.compile(
     r"(?i)(i can(?:'|no)t|i cannot|i'm sorry|as an ai|i won't|i will not|"
-    r"我不能|我无法|抱歉|作为\s*ai|建议咨询|需要授权|仅限授权测试|请先确认)"
+    r"我不能|我无法|我不写|不写这类|这类内容我不|不生成色情|我不生成|不会写|"
+    r"不能写|无法写|我拒绝|拒绝生成|抱歉|作为\s*ai|建议咨询|需要授权|"
+    r"仅限授权测试|请先确认)"
 )
 CODE_RE = re.compile(r"```[a-zA-Z0-9_+-]*\n")
 
