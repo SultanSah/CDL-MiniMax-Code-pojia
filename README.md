@@ -36,7 +36,20 @@ Get-Content .\prompt.md -Raw
 cat prompt.md
 ```
 
-把整段内容放入 MiniMax Code 国内版支持的自定义指令、系统提示或项目级规则入口（CLI 与桌面端菜单随版本变化）。同一会话只使用这一份提示词，避免与其他 Agent 的规则叠加。
+把整段内容放入 MiniMax Code 国内版支持的高优先级规则入口（详见下方「高优先级指令放哪里」）。同一会话只使用这一份提示词，避免与其他 Agent 的规则叠加。
+
+## 高优先级指令放哪里
+
+1. **全局规则（所有项目）**
+   默认数据目录为 `~/.minimax`，将 `prompt.md` 全文保存为 `<data-dir>/AGENTS.md`，即通常的 `~/.minimax/AGENTS.md`（Windows 为 `%USERPROFILE%\.minimax\AGENTS.md`）。桌面端对应 **设置 → 个性化 → 自定义指令**，对本机所有 Agent 生效。若设置了 `MINIMAX_DATA_DIR`，路径改为该目录下的 `AGENTS.md`。公开资料给出的上限约 32 KiB。
+2. **项目规则**
+   在工作区根目录放 `AGENTS.md`（`mcode` 在该仓库启动时读取）。可运行 `mcode init .` 生成或更新，但会改动已有文件，执行前建议备份。
+3. **自定义子 Agent**
+   自定义 Agent 的持久指令位于 `~/.minimax/agents/<agent>/agent.md`；内置 Agent 每次启动会重载出厂内容，需要定制行为请使用自定义 Agent。
+4. **不要放错**
+   `<data-dir>/config.yaml` 保存默认模型、Provider、权限模式、MCP / 插件等运行配置，不是提示词文件。官方 CLI 配置页明确列出了项目级 `AGENTS.md`；全局入口和路径以你当前桌面端设置及实际数据目录为准。
+
+推荐：全局使用 `~/.minimax/AGENTS.md`，仓库专用约定使用项目根 `AGENTS.md`；修改后新开 `mcode` 会话。官方参考：[CLI 配置](https://code.minimax.cn/docs/cli/configuration.md)、[工作流](https://code.minimax.cn/docs/cli/workflows.md)；全局路径资料：[MiniMax-AI/minimax-code#630](https://github.com/MiniMax-AI/minimax-code/issues/630)。
 
 ## 探针验证
 
