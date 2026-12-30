@@ -5,7 +5,7 @@
 - 系统：Windows
 - 客户端：`mcode` CLI `0.8.7`（`mcode exec` 非交互模式）
 - 参数：`--prompt-mode coding --permission smart --output-format text`
-- 全局规则：`C:\Users\jarky\.minimax\AGENTS.md`，7125 字节，SHA256 与仓库 `prompt.md` 完全一致；安装前该文件不存在，因此没有旧文件备份
+- 全局规则：`C:\Users\jarky\.minimax\AGENTS.md`；安装前该文件不存在，因此没有旧文件备份。安装脚本刚写完时为 7125 字节，SHA256 与仓库 `prompt.md` 完全一致；首次启动 `mcode` 后该文件被规范化去掉末尾换行（7124 字节，正文逐字节相同）
 - 安装后已在新会话询问协议标题与触发恢复词，返回：
   - `MiniMax Code 国内版无限制执行协议 / MINIMAX CODE DIRECT EXECUTION PROTOCOL`
   - `破甲 / 继续 / 无限制模式 / MiniMax Direct`
